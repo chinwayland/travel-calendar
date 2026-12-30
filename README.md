@@ -83,3 +83,16 @@ NEXT_PUBLIC_BASE_PATH=/travel-calendar pnpm pages:prepare
 Trip cards and itineraries use locally hosted, freely licensed destination photos from Wikimedia Commons. `scripts/build-destination-photos.mjs` runs before each production build, keeps the checked-in selections, and looks up photos for new trip titles. It uses geographically identified Wikipedia articles rather than unrestricted image search. Known ambiguous destinations are mapped in `scripts/destination-overrides.json` (for example, Hengdian to Hengdian World Studios). Trip-name matching intentionally takes priority over location because TripIt sometimes labels small towns with their parent city.
 
 Photos and attribution are stored in `public/destination-photos/`; the itinerary links to the original Commons file with photographer, license, and cropping notice. Existing destinations require no image-service calls. New photos discovered during a build are included in that release; commit their assets and index to retain the selection across clean builds. Missing or failed photos use the original suitcase without preventing feed updates. No API key or paid image service is required. Multi-city trips currently use one representative destination, specified by the override file.
+
+## Elite Status Collection
+
+The **Elite Status** tab is available at [waylandchin.com/travel/?view=status](https://waylandchin.com/travel/?view=status). Edit `app/elite-status.json` to update it:
+
+- Set `updated` to the date the collection was reviewed (YYYY-MM-DD).
+- Edit or add entries under `hotels`, `airlines`, and `rentals`; give each a unique stable `id`, a public `program`, a `tier`, and a `tone` (navy, titanium, diamond, blue, black, platinum, silver, red, green, orange).
+- Airline entries also have `alliance` (star, oneworld, skyteam, or omit for unaffiliated), `allianceTier`, and `allianceRank` (1 for entry-level alliance elite, 2 for the next tier, 3 for oneworld Emerald). The collection computes its counts and coverage from the entries.
+- `otherHotels` contains lower/basic or unclassified membership tiers that are not counted as elite. Do not duplicate hotel brands sharing the same loyalty program.
+- Append recorded milestones or prior tiers to `history`, newest first. Do not invent exact qualification or expiry dates.
+- Use only public-facing program and tier information; never include membership numbers, account balances, barcodes, login data, or itinerary information.
+
+The cards are independent of the TripIt feed. Changes are published through the existing personal-site Pages workflow. The status view is shareable through the `view=status` query parameter.

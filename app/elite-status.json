@@ -1,0 +1,264 @@
+{
+  "updated": "2026-12-30",
+  "hotels": [
+    {
+      "id": "hyatt",
+      "program": "World of Hyatt",
+      "tier": "Globalist",
+      "tone": "navy"
+    },
+    {
+      "id": "marriott",
+      "program": "Marriott Bonvoy",
+      "tier": "Titanium Elite",
+      "tone": "titanium"
+    },
+    {
+      "id": "hilton",
+      "program": "Hilton Honors",
+      "tier": "Diamond",
+      "tone": "navy"
+    },
+    {
+      "id": "ihg",
+      "program": "IHG One Rewards",
+      "tier": "Diamond Elite + Ambassador",
+      "tone": "diamond"
+    },
+    {
+      "id": "wyndham",
+      "program": "Wyndham Rewards",
+      "tier": "Diamond",
+      "tone": "blue"
+    },
+    {
+      "id": "gha",
+      "program": "GHA DISCOVERY",
+      "tier": "Titanium",
+      "tone": "titanium"
+    },
+    {
+      "id": "bestwestern",
+      "program": "Best Western Rewards",
+      "tier": "Diamond Select",
+      "tone": "diamond"
+    },
+    {
+      "id": "radisson",
+      "program": "Radisson Rewards",
+      "tier": "VIP",
+      "tone": "black"
+    },
+    {
+      "id": "iprefer",
+      "program": "I Prefer Hotel Rewards",
+      "tier": "Titanium",
+      "tone": "titanium"
+    },
+    {
+      "id": "choice",
+      "program": "Choice Privileges",
+      "tier": "Platinum",
+      "tone": "platinum"
+    },
+    {
+      "id": "sonesta",
+      "program": "Sonesta Travel Pass",
+      "tier": "Platinum",
+      "tone": "platinum"
+    },
+    {
+      "id": "ascott",
+      "program": "Ascott Star Rewards",
+      "tier": "Platinum",
+      "tone": "platinum"
+    },
+    {
+      "id": "accor",
+      "program": "ALL – Accor Live Limitless",
+      "tier": "Silver",
+      "tone": "silver"
+    },
+    {
+      "id": "jinjiang",
+      "program": "Jin Jiang J-Club / WeHotel",
+      "tier": "Silver",
+      "tone": "silver"
+    }
+  ],
+  "airlines": [
+    {
+      "id": "aircanada",
+      "program": "Air Canada",
+      "tier": "Aeroplan 25K",
+      "tone": "red",
+      "alliance": "star",
+      "allianceTier": "Silver",
+      "allianceRank": 1
+    },
+    {
+      "id": "american",
+      "program": "American Airlines",
+      "tier": "AAdvantage Gold",
+      "tone": "blue",
+      "alliance": "oneworld",
+      "allianceTier": "Ruby",
+      "allianceRank": 1
+    },
+    {
+      "id": "jal",
+      "program": "Japan Airlines",
+      "tier": "JMB Crystal",
+      "tone": "red",
+      "alliance": "oneworld",
+      "allianceTier": "Ruby",
+      "allianceRank": 1
+    },
+    {
+      "id": "singapore",
+      "program": "Singapore Airlines",
+      "tier": "KrisFlyer Elite Silver",
+      "tone": "navy",
+      "alliance": "star",
+      "allianceTier": "Silver",
+      "allianceRank": 1
+    },
+    {
+      "id": "united",
+      "program": "United Airlines",
+      "tier": "Premier Silver",
+      "tone": "blue",
+      "alliance": "star",
+      "allianceTier": "Silver",
+      "allianceRank": 1
+    }
+  ],
+  "rentals": [
+    {
+      "id": "national",
+      "program": "National Emerald Club",
+      "tier": "Executive Elite",
+      "tone": "green"
+    },
+    {
+      "id": "hertz",
+      "program": "Hertz Gold Plus Rewards",
+      "tier": "President’s Circle",
+      "tone": "black"
+    },
+    {
+      "id": "avis",
+      "program": "Avis Preferred",
+      "tier": "President’s Club",
+      "tone": "red"
+    },
+    {
+      "id": "sixt",
+      "program": "SIXT ONE",
+      "tier": "Diamond",
+      "tone": "orange"
+    },
+    {
+      "id": "enterprise",
+      "program": "Enterprise Plus",
+      "tier": "Platinum",
+      "tone": "green"
+    },
+    {
+      "id": "europcar",
+      "program": "Europcar Privilege For You",
+      "tier": "Adventurer",
+      "tone": "green"
+    }
+  ],
+  "otherHotels": [
+    {
+      "program": "Leading Hotels of the World",
+      "tier": "Club"
+    },
+    {
+      "program": "H Rewards (Huazhu Hotels)",
+      "tier": "Star"
+    },
+    {
+      "program": "Shangri-La Circle",
+      "tier": "Gold"
+    },
+    {
+      "program": "World of Westgate",
+      "tier": "Member"
+    },
+    {
+      "program": "MeliáRewards",
+      "tier": "White"
+    },
+    {
+      "program": "Omni Select Guest",
+      "tier": "Member"
+    },
+    {
+      "program": "Red Roof RediRewards",
+      "tier": "Base"
+    },
+    {
+      "program": "Barceló Hotel Group",
+      "tier": "Essential"
+    },
+    {
+      "program": "IHCL NeuPass",
+      "tier": "Copper"
+    },
+    {
+      "program": "Jumeirah Hotels & Resorts",
+      "tier": "Member"
+    },
+    {
+      "program": "OYO",
+      "tier": "Wizard Blue"
+    },
+    {
+      "program": "RedDoorz RedClub",
+      "tier": "Below Bronze"
+    },
+    {
+      "program": "RIU Hotels & Resorts",
+      "tier": "Classic"
+    },
+    {
+      "program": "Rotana Rewards",
+      "tier": "Select"
+    }
+  ],
+  "history": [
+    {
+      "period": "December 2026",
+      "program": "Marriott Bonvoy",
+      "detail": "Titanium Elite (previously Platinum Elite)."
+    },
+    {
+      "period": "December 2026",
+      "program": "IHG One Rewards",
+      "detail": "Diamond Elite + Ambassador (earlier record: Platinum Elite + Ambassador)."
+    },
+    {
+      "period": "December 2026",
+      "program": "SIXT ONE",
+      "detail": "Diamond (earlier record: Platinum)."
+    },
+    {
+      "period": "December 2026",
+      "program": "Choice Privileges",
+      "detail": "Platinum in the latest record; earlier record listed Diamond."
+    },
+    {
+      "period": "July 2026",
+      "program": "Hilton Honors",
+      "detail": "Diamond recorded."
+    },
+    {
+      "period": "July 2025",
+      "program": "World of Hyatt",
+      "detail": "Globalist achieved."
+    }
+  ]
+}

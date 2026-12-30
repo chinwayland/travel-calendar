@@ -32,6 +32,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { TripsView } from './trips-view';
+import { EliteStatusView } from './elite-status-view';
 import {
   Dialog,
   DialogContent,
@@ -47,7 +48,7 @@ import {
   SheetTitle,
 } from '@/components/ui/sheet';
 
-type CalendarView = 'day' | 'week' | 'month' | 'year' | 'trips';
+type CalendarView = 'day' | 'week' | 'month' | 'year' | 'trips' | 'status';
 
 type TravelEvent = {
   id: string;
@@ -72,6 +73,7 @@ const viewNames: Record<CalendarView, string> = {
   month: 'dayGridMonth',
   year: 'multiMonthYear',
   trips: 'dayGridMonth',
+  status: 'dayGridMonth',
 };
 
 const reverseViewNames: Record<string, CalendarView> = {
@@ -90,7 +92,8 @@ function isCalendarView(value: string | null): value is CalendarView {
     value === 'week' ||
     value === 'month' ||
     value === 'year' ||
-    value === 'trips'
+    value === 'trips' ||
+    value === 'status'
   );
 }
 
@@ -369,6 +372,7 @@ export default function CalendarApp() {
     historyModeRef.current = 'none';
     if (requestedDate) api.gotoDate(requestedDate);
     api.changeView(viewNames[nextView]);
+    if (nextView !== 'trips' && nextView !== 'status') requestAnimationFrame(() => api.updateSize());
     historyModeRef.current = 'replace';
   }, []);
 
@@ -388,8 +392,8 @@ export default function CalendarApp() {
 
   const handleDatesSet = (info: DatesSetArg) => {
     const nextView =
-      activeViewRef.current === 'trips'
-        ? 'trips'
+      activeViewRef.current === 'trips' || activeViewRef.current === 'status'
+        ? activeViewRef.current
         : (reverseViewNames[info.view.type] ?? 'month');
     const date = info.view.calendar.getDate();
     setTitle(info.view.title);
@@ -411,7 +415,7 @@ export default function CalendarApp() {
     setView(nextView);
     api.changeView(viewNames[nextView], date);
     syncUrl(nextView, api.getDate());
-    if (nextView !== 'trips') requestAnimationFrame(() => api.updateSize());
+    if (nextView !== 'trips' && nextView !== 'status') requestAnimationFrame(() => api.updateSize());
   };
 
   const selectDate = (date: Date) => {
@@ -480,11 +484,11 @@ export default function CalendarApp() {
     <>
       <div
         className={
-          'calendar-shell' + (sidebarVisible ? '' : ' sidebar-collapsed')
+          'calendar-shell' + (sidebarVisible && view !== 'status' ? '' : ' sidebar-collapsed') + (view === 'status' ? ' status-active' : '')
         }
       >
         <header className="app-toolbar">
-          <div className="toolbar-group toolbar-leading">
+          <div className="toolbar-group toolbar-leading" style={view === 'status' ? { visibility: 'hidden' } : undefined}>
             <Button
               variant="ghost"
               size="icon-lg"
@@ -535,12 +539,12 @@ export default function CalendarApp() {
           </div>
 
           <h1 className="period-title" aria-live="polite">
-            {view === 'trips' ? 'Your Trips' : title || 'Travel Calendar'}
+            {view === 'status' ? 'Elite Status' : view === 'trips' ? 'Your Trips' : title || 'Travel Calendar'}
           </h1>
 
           <fieldset className="view-switcher">
-            <legend className="sr-only">Calendar view</legend>
-            {(['trips', 'day', 'week', 'month', 'year'] as CalendarView[]).map(
+            <legend className="sr-only">Travel view</legend>
+            {(['trips', 'day', 'week', 'month', 'year', 'status'] as CalendarView[]).map(
               (item) => (
                 <button
                   key={item}
@@ -548,7 +552,7 @@ export default function CalendarApp() {
                   aria-pressed={view === item}
                   onClick={() => changeView(item)}
                 >
-                  {item[0].toUpperCase() + item.slice(1)}
+                  {item === 'status' ? 'Elite Status' : item[0].toUpperCase() + item.slice(1)}
                 </button>
               ),
             )}
@@ -572,7 +576,9 @@ export default function CalendarApp() {
           )}
         </aside>
 
-        <main className="calendar-main" aria-label="Wayland’s travel calendar">
+        <main className="calendar-main" aria-label={view === 'status' ? 'Wayland’s elite status collection' : 'Wayland’s travel calendar'}>
+          {view === 'status' && <EliteStatusView />}
+          {view !== 'status' && (<>
           {data?.isSample && (
             <output className="preview-banner">
               <CalendarDays aria-hidden="true" />
@@ -602,7 +608,8 @@ export default function CalendarApp() {
               onShowCalendar={(date) => changeView('day', date)}
             />
           )}
-          <div className="calendar-grid-host" hidden={view === 'trips'}>
+          </>)}
+          <div className="calendar-grid-host" hidden={view === 'trips' || view === 'status'}>
             <FullCalendar
               ref={calendarRef}
               plugins={[
